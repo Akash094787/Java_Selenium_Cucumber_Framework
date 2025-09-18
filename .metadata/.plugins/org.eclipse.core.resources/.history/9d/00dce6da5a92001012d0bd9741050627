@@ -1,0 +1,6 @@
+#execution_env=remote
+execution_env=local
+appUrl=https://automationexercise.com/
+emailAddress=nirmala@123.com
+passward=test@123
+homePageTitle=Automation Exercise

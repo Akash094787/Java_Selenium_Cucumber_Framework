@@ -1,0 +1,56 @@
+package testCases;
+
+import org.testng.Assert;
+import org.testng.annotations.Test;
+import pageObjects.HomePage;
+import pageObjects.NewUserSignUp;
+import testBase.BaseClass;
+
+public class TC001_UserRegistration extends BaseClass {
+
+	
+	@Test
+	public void verify_Account_Registartion() {
+		
+		logger.info("--------------Test case started---------------");
+		try {
+
+		//Click on sign up/login
+		logger.info("Click on signupp button");
+		HomePage hp = new HomePage(driver);
+		hp.clickLogin();
+
+		//New User Sign up!
+		logger.info("New User Sign up!");
+		NewUserSignUp nsp = new NewUserSignUp(driver);
+		nsp.setName("dummy2");
+		nsp.setEmailAddress("itsme123456@gmail.com");
+		nsp.clickSignUpBtn();
+		
+		//Enter Account Information
+		logger.info("Enter Account Information");
+		nsp.clickTitle();
+		nsp.setPassward("dummy1234");
+		
+		//Address Information
+		logger.info("Address Information");
+		nsp.setFirstName("dummy");
+		nsp.setLastName("gandu");
+		nsp.setAddress("nekar");
+		nsp.setState("k9tak");
+		nsp.setCity("bjp");
+		nsp.setZipCode("123456");
+		nsp.setMobNumber("123456123456");
+		nsp.clickCreateAccount();
+		
+		//validation
+		String confirmMsg = nsp.accountCreationMessage();
+		Assert.assertEquals(confirmMsg, "Congratulations! Your new account has been successfully created!");
+		}catch(Exception e) {
+			logger.error("Test failed");
+			logger.debug("debug logs");
+			Assert.fail();
+			
+		}
+	}
+}

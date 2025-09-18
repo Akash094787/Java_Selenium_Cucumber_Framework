@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?><testrun name="TestRunner" project="opencart_june2023_cucumber" tests="3" started="3" failures="0" errors="0" ignored="0">
+  <testsuite name="testRunner.TestRunner" time="0.441">
+    <testsuite name="Login with Valid Credentials" time="0.441">
+      <testcase name="Successful Login with Valid Credentials" classname="Login with Valid Credentials" time="0.368"/>
+      <testcase name="Login Data Driven #1" classname="Login with Valid Credentials" time="0.044"/>
+      <testcase name="Login Data Driven #2" classname="Login with Valid Credentials" time="0.027"/>
+    </testsuite>
+  </testsuite>
+</testrun>

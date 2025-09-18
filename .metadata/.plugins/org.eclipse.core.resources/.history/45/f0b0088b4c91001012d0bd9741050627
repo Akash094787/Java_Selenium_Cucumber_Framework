@@ -1,0 +1,58 @@
+package pageObjects;
+
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.FindBy;
+
+public class HomePage extends BasePage {
+
+	public HomePage(WebDriver driver) {
+
+		super(driver);
+
+	}
+
+	@FindBy(xpath="//a[normalize-space()='Signup / Login']")
+	WebElement linkLogin;
+
+	@FindBy(xpath="//input[@data-qa='login-email']")
+	WebElement txtEmailAddress;
+
+	@FindBy(xpath="//input[@placeholder='Password']")
+	WebElement txtPassward;
+
+
+	@FindBy(xpath="//button[normalize-space()='Login']")
+	WebElement btnLogin;
+
+
+	@FindBy(xpath="//a//b")
+	WebElement hmPageLoginTxt;
+
+
+	public void clickLogin() {
+		linkLogin.click();
+	}
+
+	public void setEmailAddress(String emailAddress) {
+		txtEmailAddress.sendKeys(emailAddress);
+	}
+
+	public void setPassward(String passward) {
+		txtPassward.sendKeys(passward);
+	}
+
+	public void clickLoginBtn() {
+		btnLogin.click();
+	}
+
+	public String successLoginMessage() {
+		try {
+			return hmPageLoginTxt.getText();
+		}catch(Exception e) {
+			return (e.getMessage());
+
+		}
+
+	}
+}

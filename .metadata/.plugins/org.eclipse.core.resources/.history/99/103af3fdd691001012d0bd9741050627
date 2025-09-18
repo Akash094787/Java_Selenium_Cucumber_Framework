@@ -1,0 +1,73 @@
+package testBase;
+
+import java.io.FileReader;
+import java.time.Duration;
+import java.util.Properties;
+
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.edge.EdgeDriver;
+import org.openqa.selenium.firefox.FirefoxDriver;
+import org.testng.annotations.AfterClass;
+import org.testng.annotations.BeforeClass;
+import org.testng.annotations.Parameters;
+
+import io.github.bonigarcia.wdm.WebDriverManager;
+
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
+
+public class BaseClass {
+
+	public WebDriver driver;
+	public Logger logger;
+	public Properties p;
+
+	@BeforeClass(groups= {"Sanity","Regression","DataDriven","Master"})
+	@Parameters({"os","browser"})
+	public void setUp(String os, String br) throws Exception {
+		
+		try
+		{
+			FileReader file = new FileReader("./src//test//resources//config.properties");
+			p=new Properties();
+			p.load(file);
+			
+			logger = LogManager.getLogger(this.getClass());
+
+			switch(br.toLowerCase()) {
+
+			case "chrome" : WebDriverManager.chromedriver().setup();
+			driver = new ChromeDriver();
+			break;
+			case "edge" : WebDriverManager.edgedriver().setup();
+			driver = new EdgeDriver();
+			break;
+			case "firefox"	: WebDriverManager.firefoxdriver().setup();
+			driver = new FirefoxDriver();
+			break;
+			default : System.out.println("Invalid browse"); return;
+
+			}
+
+			driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
+			driver.get(p.getProperty("appUrl"));
+			driver.manage().deleteAllCookies();
+			driver.manage().window().maximize();
+		}
+		catch(Exception e) {
+			e.printStackTrace();
+			throw e;
+
+		}
+
+	}
+
+	@AfterClass(groups= {"Sanity","Regression","DataDriven","Master"})
+	public void tearDown() {
+
+		driver.quit();
+	}
+
+}

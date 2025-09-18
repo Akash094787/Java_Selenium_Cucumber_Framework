@@ -1,0 +1,51 @@
+package testCases;
+
+import org.testng.Assert;
+import org.testng.annotations.Test;
+
+import pageObjects.HomePage;
+import testBase.BaseClass;
+import utilities.DataProviders;
+
+public class TC003_LoginDDT extends BaseClass {
+
+	@Test(dataProvider = "LoginData", dataProviderClass = DataProviders.class)
+
+	public void verify_LoginDDT(String emailAddress,String passward, String exp) {
+
+		logger.info("---------Strted TC002 execution--------");
+		try {
+			HomePage hp = new HomePage(driver);
+			hp.clickLogin();
+
+			logger.info("Login to your account");
+			hp.setEmailAddress(emailAddress);
+			hp.setPassward(passward);
+			hp.clickLoginBtn();
+
+			boolean loginSuccess = hp.isMyAccountLogin();
+			if(exp.equalsIgnoreCase("Valid")) {
+				if(loginSuccess==true) {
+					hp.clickLogoutLink();
+					Assert.assertTrue(true);		
+				}else {
+					Assert.assertTrue(false);
+				}
+			}
+
+			if(exp.equalsIgnoreCase("invalid")) {
+				if(loginSuccess==true) {
+					hp.clickLogoutLink();
+					Assert.assertTrue(false);		
+				}else {
+					Assert.assertTrue(true);
+				}
+			}
+		}
+		catch(Exception e) {
+			logger.error("Test failed");
+			logger.debug("debug logs");
+			Assert.fail();		
+		}
+	}
+}

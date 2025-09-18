@@ -1,0 +1,49 @@
+package testBase;
+
+import java.time.Duration;
+
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.edge.EdgeDriver;
+import org.openqa.selenium.firefox.FirefoxDriver;
+import org.testng.annotations.AfterClass;
+import org.testng.annotations.BeforeClass;
+import org.testng.annotations.Parameters;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.apache.logging.log4j.core.*;
+
+public class BaseClass {
+	
+	public WebDriver driver;
+	public Logger logger;
+
+	@BeforeClass
+	@Parameters({"os","br"})
+	public void setUp(String os, String br) {
+		
+		logger = LogManager.getLogger(this.getClass());
+
+		switch(br.toLowerCase()) {
+		
+		case "chrome" : new ChromeDriver(); break;
+		case "edge" : new EdgeDriver(); break;
+		case "fireforx" : new FirefoxDriver(); break;
+		default : System.out.println("Invalid browse"); return;
+		
+		}
+		
+		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
+		driver.get("https://automationexercise.com/");
+		driver.manage().deleteAllCookies();
+		driver.manage().window().maximize();
+
+	}
+	
+	@AfterClass
+	public void tearDown() {
+
+		driver.quit();
+	}
+
+}

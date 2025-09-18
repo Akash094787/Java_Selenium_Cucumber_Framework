@@ -1,0 +1,70 @@
+package testBase;
+
+import java.time.Duration;
+
+import org.apache.commons.lang3.RandomStringUtils;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.testng.Assert;
+import org.testng.annotations.AfterClass;
+import org.testng.annotations.BeforeClass;
+import org.testng.annotations.Test;
+
+import net.bytebuddy.utility.RandomString;
+import pageObjects.HomePage;
+import pageObjects.NewUserSignUp;
+
+public class TC001_LoginTest {
+
+	WebDriver driver;
+
+	@BeforeClass
+	public void setUp() {
+
+		driver = new ChromeDriver();
+		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
+		driver.get("https://automationexercise.com/");
+		driver.manage().deleteAllCookies();
+		driver.manage().window().maximize();
+
+	}
+
+	@Test
+	public void verify_Account_Registartion() {
+
+		//Click on sign up/login
+		HomePage hp = new HomePage(driver);
+		hp.clickLogin();
+
+		//New User Sign up!
+		NewUserSignUp nsp = new NewUserSignUp(driver);
+		nsp.setName("dummy1");
+		nsp.setEmailAddress("itsme12345@gmail.com");
+		nsp.clickSignUpBtn();
+		
+		//Enter Account Information
+		nsp.clickTitle();
+		nsp.setPassward("dummy1234");
+		
+		//Address Information
+		nsp.setFirstName("dummy");
+		nsp.setLastName("gandu");
+		nsp.setAddress("nekar");
+		nsp.setState("k9tak");
+		nsp.setCity("bjp");
+		nsp.setZipCode("123456");
+		nsp.setMobNumber("123456123456");
+		nsp.clickCreateAccount();
+		
+		//validation
+		String confirmMsg = nsp.accountCreationMessage();
+		Assert.assertEquals(confirmMsg, "Congratulations! Your new account has been successfully created!");
+	}
+
+	@AfterClass
+	public void tearDown() {
+
+		driver.quit();
+	}
+
+}
